@@ -1,0 +1,24 @@
+# Зависимости и сборка
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Данные встроенной базы (PGlite)
+data/
+
+# Собранный архив для ПК
+public/downloads/
+
+# Локальные настройки и секреты
+.env
+.env.*
+*.local
+settings.env
+
+# Служебные
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

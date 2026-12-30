@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Север — запуск</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111d32;font-family:"Segoe UI",Arial,sans-serif;color:#22304a}
+  main{background:#fff;border-radius:16px;padding:36px 40px;width:min(440px,calc(100% - 40px));box-sizing:border-box;box-shadow:0 20px 60px #0005}
+  h1{margin:0 0 4px;font-size:28px;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+  p{color:#7c899d;margin:0 0 20px;font-size:14px}
+  ol{padding-left:20px;line-height:1.9;font-size:15px}
+  a{display:block;text-align:center;background:#2e6be8;color:#fff;text-decoration:none;border-radius:8px;padding:13px;font-weight:600;margin:22px 0 14px}
+  small{color:#8792a4;line-height:1.6;display:block}
+</style>
+</head>
+<body>
+<main>
+  <h1><svg width="30" height="33" viewBox="0 0 36 40"><path d="M18 0 22 15 36 20 22 24 18 40 14 24 0 20 14 15Z" fill="#337beb"/></svg>СЕВЕР</h1>
+  <p>Ищу запущенное приложение…</p>
+  <ol>
+    <li>Распакуйте архив целиком.</li>
+    <li>Дважды щёлкните <b>START.bat</b>.</li>
+    <li>Приложение откроется само.</li>
+  </ol>
+  <a href="http://127.0.0.1:3777">Открыть приложение</a>
+  <small>Сама эта страница сервер не запускает: браузер не имеет права запускать программы. Это делает START.bat.</small>
+</main>
+<script>
+  // Как только приложение запущено, страница сама перейдёт в него.
+  function probe() {
+    for (let port = 3777; port < 3787; port++) {
+      const url = "http://127.0.0.1:" + port;
+      const image = new Image();
+      image.onload = () => location.replace(url);
+      image.src = url + "/sever-ping.svg?t=" + Date.now();
+    }
+  }
+  probe();
+  setInterval(probe, 2000);
+</script>
+</body>
+</html>
